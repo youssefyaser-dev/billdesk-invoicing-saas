@@ -11,6 +11,8 @@ export function seedDemo(db) {
   const customers = ['Cairo Bakery', 'Delta Logistics', 'Giza Clinic', 'Nile Hardware', 'Alex Travel'].map((n, i) =>
     Number(run('INSERT INTO customers (org_id, name, email) VALUES (?,?,?)', org, n, `billing${i}@example.test`).lastInsertRowid));
   const plan = [ // [customerIdx, daysAgoIssued, status, paidFraction, items]
+    [3, 172, 'paid', 1, [['Store setup', 1, 650000]]], [0, 150, 'paid', 1, [['Monthly maintenance', 2, 250000]]], [4, 131, 'paid', 1, [['Brand pages', 3, 180000]]],
+    [1, 112, 'paid', 1, [['Dashboard build', 1, 1450000]]], [2, 96, 'paid', 1, [['Monthly maintenance', 2, 250000], ['Hosting setup', 1, 150000]]], [0, 84, 'paid', 1, [['SEO audit', 1, 320000]]],
     [0, 70, 'paid', 1, [['Website redesign', 1, 1200000]]], [1, 55, 'sent', 0, [['Monthly maintenance', 3, 250000]]],
     [2, 40, 'paid', 1, [['Booking system', 1, 900000], ['Hosting setup', 1, 150000]]], [3, 33, 'sent', 0.5, [['Catalog import', 40, 12000]]],
     [4, 20, 'sent', 0, [['Landing page', 2, 400000]]], [0, 12, 'sent', 0, [['Monthly maintenance', 1, 250000]]],
