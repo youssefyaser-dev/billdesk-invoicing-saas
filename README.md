@@ -3,6 +3,7 @@
 Multi-tenant invoicing and billing service: a REST API and a web UI. One deployment serves many organizations; each organization's data is isolated, and users can belong to several organizations with a different role in each.
 
 ![Dashboard](docs/screenshots/2-dashboard.png)
+![Dark mode](docs/screenshots/7-dashboard-dark.png)
 
 ## Features
 
