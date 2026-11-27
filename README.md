@@ -23,12 +23,12 @@ Requires Node 22 or newer.
 
 ```bash
 npm install
-npm run seed      # starts on http://localhost:3200 with demo data
+npm run seed      # starts on http://localhost:3200 with sample data
 npm start         # empty database
 npm test
 ```
 
-Demo login: `demo@billdesk.test` / `demo12345` (demo data only exists when started with `npm run seed`).
+Sample login: `laila@papyrusstudio.test` / `welcome123` (sample data only exists when started with `npm run seed`).
 Environment: `PORT`, `DB_FILE` (default `billdesk.db`), `SECRET` (session signing key, set it in production).
 
 ## API overview
