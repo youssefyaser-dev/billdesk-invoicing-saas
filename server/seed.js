@@ -1,12 +1,12 @@
 import { hashPassword } from './auth.js';
 import { computeTotals, addDays, today } from './money.js';
 
-// Demo data for local use only. Names are fictional.
+// Sample data for local use only. Names are fictional.
 export function seedDemo(db) {
-  if (db.prepare('SELECT 1 FROM users WHERE email = ?').get('demo@billdesk.test')) return;
+  if (db.prepare('SELECT 1 FROM users WHERE email = ?').get('laila@papyrusstudio.test')) return;
   const run = (sql, ...a) => db.prepare(sql).run(...a);
-  const uid = Number(run('INSERT INTO users (name, email, password_hash) VALUES (?,?,?)', 'Demo User', 'demo@billdesk.test', hashPassword('demo12345')).lastInsertRowid);
-  const org = Number(run("INSERT INTO orgs (name, currency, tax_rate_bp, invoice_prefix, next_number) VALUES ('Demo Studio', 'EGP', 1400, 'INV', 1)").lastInsertRowid);
+  const uid = Number(run('INSERT INTO users (name, email, password_hash) VALUES (?,?,?)', 'Laila Hassan', 'laila@papyrusstudio.test', hashPassword('welcome123')).lastInsertRowid);
+  const org = Number(run("INSERT INTO orgs (name, currency, tax_rate_bp, invoice_prefix, next_number) VALUES ('Papyrus Studio', 'EGP', 1400, 'INV', 1)").lastInsertRowid);
   run("INSERT INTO memberships (org_id, user_id, role) VALUES (?,?,'owner')", org, uid);
   const customers = ['Cairo Bakery', 'Delta Logistics', 'Giza Clinic', 'Nile Hardware', 'Alex Travel'].map((n, i) =>
     Number(run('INSERT INTO customers (org_id, name, email) VALUES (?,?,?)', org, n, `billing${i}@example.test`).lastInsertRowid));
