@@ -45,10 +45,10 @@ async function boot() {
   render();
 }
 function loginView(mode = 'login', err = '') {
-  $app.innerHTML = `<div class="login"><div class="art"><div class="logo" style="padding:0"><i>${ic('receipt')}</i><span>BillDesk</span></div><div><h2>Get paid faster, with invoicing that stays out of your way.</h2><p style="margin:16px 0 22px">Gapless invoice numbers, partial payments, recurring billing and a clear view of who owes you what.</p><div class="pill"><span>Multi-tenant</span><span>Role-based access</span><span>API keys</span><span>Audit log</span></div></div><small style="color:#6f8d83">Demo data is fictional.</small></div>
+  $app.innerHTML = `<div class="login"><div class="art"><div class="logo" style="padding:0"><i>${ic('receipt')}</i><span>BillDesk</span></div><div><h2>Get paid faster, with invoicing that stays out of your way.</h2><p style="margin:16px 0 22px">Gapless invoice numbers, partial payments, recurring billing and a clear view of who owes you what.</p><div class="pill"><span>Multi-tenant</span><span>Role-based access</span><span>API keys</span><span>Audit log</span></div></div><small style="color:#6f8d83">Sample data is fictional.</small></div>
   <div class="form"><form id="f"><h1 style="font-size:26px">${mode === 'login' ? 'Welcome back' : 'Create your workspace'}</h1><p class="sub" style="margin-bottom:10px">${mode === 'login' ? 'Sign in to continue.' : 'Start invoicing in a minute.'}</p>
   ${mode === 'register' ? '<label>Your name</label><input name="name" required><label>Organization</label><input name="orgName" required>' : ''}
-  <label>Email</label><input name="email" type="email" required value="${mode === 'login' ? 'demo@billdesk.test' : ''}"><label>Password</label><input name="password" type="password" required minlength="8" value="${mode === 'login' ? 'demo12345' : ''}">
+  <label>Email</label><input name="email" type="email" required value="${mode === 'login' ? 'laila@papyrusstudio.test' : ''}"><label>Password</label><input name="password" type="password" required minlength="8" value="${mode === 'login' ? 'welcome123' : ''}">
   <div class="err">${esc(err)}</div><button class="btn" style="width:100%;justify-content:center">${mode === 'login' ? 'Sign in' : 'Create account'}</button><p style="text-align:center;margin-top:18px"><a id="sw">${mode === 'login' ? 'Create an account' : 'I already have an account'}</a></p></form></div></div>`;
   document.getElementById('sw').onclick = () => loginView(mode === 'login' ? 'register' : 'login');
   document.getElementById('f').onsubmit = async (e) => {
